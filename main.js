@@ -1,5 +1,5 @@
 /* PTAM — shared header, footer, accessibility tools, language switch,
-   and renderers that turn js/data.js into page content. No build step. */
+   and renderers that turn data.js into page content. No build step. */
 (function () {
   "use strict";
   var D = window.PTAM || {};
@@ -76,7 +76,7 @@
     "</div></div>" +
     '<header class="site-header"><div class="wrap">' +
       '<a class="brand" href="index.html">' +
-        '<picture><source srcset="assets/img/emblem.webp" type="image/webp"><img src="assets/img/emblem.png" alt="" width="90" height="90"></picture>' +
+        '<picture><source srcset="emblem.webp" type="image/webp"><img src="emblem.png" alt="" width="90" height="90"></picture>' +
         '<div class="brand-text"><span class="brand-mr" lang="mr">पॅरा थ्रोबॉल असोसिएशन ऑफ महाराष्ट्र</span>' +
         '<strong class="brand-en">Para Throwball Association of Maharashtra</strong>' +
         '<span class="brand-sub">' + tr("State governing body for Para Throwball · Regd. No. " + (ORG.regNo || "") + " · Affiliated to the Para Throwball Federation of India", "महाराष्ट्रातील पॅरा थ्रोबॉलची राज्यस्तरीय संघटना · नोंदणी क्र. " + (ORG.regNo || "") + " · पॅरा थ्रोबॉल फेडरेशन ऑफ इंडियाशी संलग्न") + "</span></div></a>" +

@@ -25,11 +25,11 @@ window.PTAM = {
     registration: "Registered under the Societies Registration Act, 1860 · Reg. No. 1880/2026 (G.B.B.S.D.), Mumbai",
     regNo: "1880/2026",
     /* Portrait shown on the right of the header on every page.
-       Save the picture as assets/img/shivaji-maharaj.jpg (portrait shape works best). */
-    headerPortrait: { src: "assets/img/shivaji-maharaj.jpg", en: "Chhatrapati Shivaji Maharaj", mr: "छत्रपती शिवाजी महाराज" },
+       Save the picture as shivaji-maharaj.jpg (portrait shape works best). */
+    headerPortrait: { src: "shivaji-maharaj.jpg", en: "Chhatrapati Shivaji Maharaj", mr: "छत्रपती शिवाजी महाराज" },
     regAuthority: "Assistant Registrar of Societies, Greater Bombay Region, Mumbai",
     regDate: "2026-11-27",
-    regCertificate: "assets/img/registration-certificate.webp",
+    regCertificate: "registration-certificate.webp",
     lastUpdated: "2026-12-17",           // change whenever you update the site
     lastUpdatedText: "17 December 2026",
     founded: "Registered on 27 November 2026",
@@ -48,7 +48,7 @@ window.PTAM = {
        the endpoint (e.g. https://formspree.io/f/abcdwxyz). If left empty
        the forms open the visitor's email app with the details filled in. */
     formEndpoint: "",
-    affiliationCertificate: "assets/img/affiliation-certificate.webp"
+    affiliationCertificate: "affiliation-certificate.webp"
   },
 
   /* ---------- Office bearers (send names & photos to update) ---------- */
@@ -81,7 +81,7 @@ window.PTAM = {
     { title: "5th National Para Throwball Championship 2026", level: "National", start: "2026-12-22", end: "2026-12-23", venue: "Harivansh Tana Bhagat Indoor Stadium, Khelgaon", city: "Ranchi, Jharkhand", status: "upcoming",
       note: "Organised by the Paralympic Association of Jharkhand under the aegis of The Para Throwball Federation of India (recognised by the Paralympic Committee of India).",
       contacts: [["Malati Inamati", "Organising Secretary, The Para Throwball Federation of India", "8147249578"], ["Mukesh Kanchan", "Organising Secretary of the event, Paralympic Association of Jharkhand", "7004714994"]],
-      poster: "assets/img/poster-5th-nationals-2026.webp", cta: "contact.html?topic=events", ctaText: "Contact the association" },
+      poster: "poster-5th-nationals-2026.webp", cta: "contact.html?topic=events", ctaText: "Contact the association" },
     { title: "Maharashtra State Para Throwball Championship", level: "State", start: "", end: "", venue: "Venue to be announced", city: "Maharashtra", status: "upcoming", note: "Selection event for the Maharashtra men's and women's squads.", placeholder: true },
     { title: "State Coaching & Selection Camp", level: "Camp", start: "", end: "", venue: "Venue to be announced", city: "Maharashtra", status: "upcoming", note: "Open to athletes shortlisted at district trials.", placeholder: true },
     { title: "3rd Asian Para Throwball Championship", level: "International", start: "", end: "", venue: "Singhania University", city: "Rajasthan", status: "upcoming", note: "Convenor: Mrs. Nirmala Rawat, President, World Para Throwball Federation. Dates to be announced.", placeholder: true },
@@ -133,19 +133,19 @@ window.PTAM = {
     { name: "Athlete name", district: "District", category: "Women", honours: "Add national / international honours", photo: "", placeholder: true }
   ],
 
-  /* ---------- Gallery (put images in assets/img/ and list them here) ---------- */
+  /* ---------- Gallery (put images in  and list them here) ---------- */
   gallery: [
-    /* { src: "assets/img/state-2026-final.jpg", caption: "State final, Pune 2026", album: "State Championship 2026" }, */
+    /* { src: "state-2026-final.jpg", caption: "State final, Pune 2026", album: "State Championship 2026" }, */
   ],
 
-  /* ---------- Downloads (put files in docs/ and list them here) ---------- */
+  /* ---------- Downloads (put files in  and list them here) ---------- */
   downloads: [
     { title: "Athlete registration form", type: "PDF", file: "", group: "Forms", placeholder: true },
     { title: "District affiliation application", type: "PDF", file: "", group: "Forms", placeholder: true },
     { title: "Official rulebook: Sitting Throwball Rules & Regulation (WPTF)", type: "WEB", file: "https://www.worldparathrowball.com/rules", group: "Rules", external: true },
     { title: "Classification chart (MD and D classes), in the WPTF rulebook", type: "WEB", file: "https://www.worldparathrowball.com/rules", group: "Rules", external: true },
-    { title: "Registration certificate (Reg. No. 1880/2026, Societies Registration Act, 1860)", type: "IMG", file: "assets/img/registration-certificate.jpg", group: "Governance" },
-    { title: "PTFI affiliation certificate (Ref. No. PTFI/SEL-NOT/2026/09, valid to March 2027)", type: "IMG", file: "assets/img/affiliation-certificate.jpg", group: "Governance" },
+    { title: "Registration certificate (Reg. No. 1880/2026, Societies Registration Act, 1860)", type: "IMG", file: "registration-certificate.jpg", group: "Governance" },
+    { title: "PTFI affiliation certificate (Ref. No. PTFI/SEL-NOT/2026/09, valid to March 2027)", type: "IMG", file: "affiliation-certificate.jpg", group: "Governance" },
     { title: "Constitution & bye-laws", type: "PDF", file: "", group: "Governance", placeholder: true },
     { title: "Annual report", type: "PDF", file: "", group: "Governance", placeholder: true },
     { title: "Latest circular", type: "PDF", file: "", group: "Circulars", placeholder: true }
@@ -153,14 +153,14 @@ window.PTAM = {
 
   /* ---------- Founder & national coaches ----------
      Shown on the home page and on "Founder of Para Throwball" (people.html).
-     photo: put the image in assets/img/ and give the path. */
+     photo: put the image in  and give the path. */
   people: [
     {
       id: "founder",
       name: "Dr. V. Albert Premkumar",
       title: "Father of Para Throwball",
       roles: ["President, Para Throwball Federation of India", "Founder & Secretary General, World Para Throwball Federation", "Founder & Secretary General, Asian Para Throwball Federation"],
-      photo: "assets/img/albert-premkumar.webp",
+      photo: "albert-premkumar.webp",
       summary: "Invented Para Throwball in Coimbatore in 2019, wrote its rules, and built the national, Asian and world federations that run it today.",
       story: [
         "In 2019 in Coimbatore, Dr. V. Albert Premkumar invented Para Throwball, a seated version of throwball for people with physical disabilities. He chose throwball because it can be played at any age and needs very little equipment. He drafted the official rules himself, published in 2021, and wrote the rulebook used by the World Para Throwball Federation today.",
@@ -190,17 +190,17 @@ window.PTAM = {
   ],
 
   /* ---------- Media: newspaper clippings and videos ----------
-     Clipping: put the scan in assets/img/ and add a line to press.
+     Clipping: put the scan in  and add a line to press.
      Video: paste the YouTube video ID (the part after watch?v= or youtu.be/). */
   press: [
-    /* { title: "Headline", outlet: "Newspaper", language: "Marathi", date: "2027-01-20", edition: "Pune edition, page 4", about: "One line on the story.", image: "assets/img/press-....jpg", link: "" }, */
+    /* { title: "Headline", outlet: "Newspaper", language: "Marathi", date: "2027-01-20", edition: "Pune edition, page 4", about: "One line on the story.", image: "press-....jpg", link: "" }, */
   ],
   videos: [
     /* { youtube: "VIDEO_ID", title: "State Championship 2027, men's final", date: "2027-01-20" }, */
   ],
 
   /* ---------- Recognition ----------
-     Put the recognition letter PDF in docs/ and set letter: "docs/pci-recognition.pdf". */
+     Put the recognition letter PDF in  and set letter: "pci-recognition.pdf". */
   recognition: {
     short: "PCI",
     body: "Paralympic Committee of India",
@@ -213,13 +213,13 @@ window.PTAM = {
 
   /* ---------- Affiliation & recognition ----------
      The chain from world body down to this association. Add each body's
-     logo to assets/img/ and set logo: "assets/img/ptfi-logo.png".
-     Put the affiliation certificate PDF in docs/ and set it in org.affiliationCertificate. */
+     logo to  and set logo: "ptfi-logo.png".
+     Put the affiliation certificate PDF in  and set it in org.affiliationCertificate. */
   affiliations: [
     { short: "WPTF", name: "World Para Throwball Federation", level: "World", role: "Sets the official rules and runs international championships across 20+ member countries. President: Mrs. Nirmala Rawat; Chairman: H.E. Mr. Yi Veasna.", url: "https://www.worldparathrowball.com/", logo: "" },
     { short: "APTF", name: "Asian Para Throwball Federation", level: "Asia", role: "Asian and South Asian championships: Cambodia and Sri Lanka 2025, Malaysia and Sri Lanka 2026.", url: "", logo: "" },
-    { short: "PTFI", name: "Para Throwball Federation of India", level: "India", role: "National championships, Federation Cup and Team India selection. Formed in November 2021; President Dr. V. Albert Premkumar.", url: "https://theparathrowballfederationofindia.com/", logo: "assets/img/ptfi-logo.webp" },
-    { short: "PTAM", name: "Para Throwball Association of Maharashtra", level: "Maharashtra", role: "State championship, Team Maharashtra and all 36 district units.", url: "index.html", logo: "assets/img/emblem.webp", self: true }
+    { short: "PTFI", name: "Para Throwball Federation of India", level: "India", role: "National championships, Federation Cup and Team India selection. Formed in November 2021; President Dr. V. Albert Premkumar.", url: "https://theparathrowballfederationofindia.com/", logo: "ptfi-logo.webp" },
+    { short: "PTAM", name: "Para Throwball Association of Maharashtra", level: "Maharashtra", role: "State championship, Team Maharashtra and all 36 district units.", url: "index.html", logo: "emblem.webp", self: true }
   ],
   /* Facts about the sport's reach, with where they come from */
   reach: [
@@ -230,6 +230,6 @@ window.PTAM = {
 
   /* ---------- Sponsors & partners ---------- */
   partners: [
-    /* { name: "Sponsor name", url: "https://...", logo: "assets/img/sponsor.png" }, */
+    /* { name: "Sponsor name", url: "https://...", logo: "sponsor.png" }, */
   ]
 };
