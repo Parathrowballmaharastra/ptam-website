@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration — Para Throwball Association of Maharashtra</title>
+<meta name="description" content="Register with the Para Throwball Association of Maharashtra as an athlete, coach, match official, district unit, volunteer, sponsor or donor, or institution.">
+<meta name="theme-color" content="#17307F">
+<meta property="og:title" content="Registration — Para Throwball Association of Maharashtra">
+<meta property="og:description" content="Register with the Para Throwball Association of Maharashtra as an athlete, coach, match official, district unit, volunteer, sponsor or donor, or institution.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/mukta-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="join">
+<div id="site-top"></div>
+<main id="main" tabindex="-1">
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Registration</p>
+    <h1 data-mr="नोंदणी">Registration</h1>
+    <p>Choose how you'd like to take part. The form below changes to ask only what is needed for that choice.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <form class="form" data-form="Registration" novalidate>
+      <fieldset class="role-pick">
+        <legend><h2 class="sec-title">I want to…</h2></legend>
+        <div class="roles">
+          <input type="radio" name="role" id="role-athlete" value="Athlete" required checked><label for="role-athlete"><strong>Play</strong><span>Register for district trials and state selection.</span></label>
+          <input type="radio" name="role" id="role-coach" value="Coach"><label for="role-coach"><strong>Coach</strong><span>Join coaching courses and state camps.</span></label>
+          <input type="radio" name="role" id="role-referee" value="Match official"><label for="role-referee"><strong>Officiate</strong><span>Train as a referee, umpire, line umpire or scorer.</span></label>
+          <input type="radio" name="role" id="role-district" value="District unit"><label for="role-district"><strong>Start a district unit</strong><span>Affiliate your district with the association.</span></label>
+          <input type="radio" name="role" id="role-volunteer" value="Volunteer"><label for="role-volunteer"><strong>Volunteer</strong><span>Help at events, transport or media. From anywhere.</span></label>
+          <input type="radio" name="role" id="role-sponsor" value="Sponsor / Donor"><label for="role-sponsor"><strong>Sponsor or donate</strong><span>Support a team, event or equipment. From any state or country.</span></label>
+          <input type="radio" name="role" id="role-school" value="School / Institution"><label for="role-school"><strong>Bring it to my institution</strong><span>Introduce Para Throwball at a school, college or centre.</span></label>
+          <input type="radio" name="role" id="role-other" value="Other"><label for="role-other"><strong>Something else</strong><span>Any other question or proposal.</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-fields" data-for="athlete">
+        <legend><h2 class="role-title">Athlete details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="a-name">Full name</label><input id="a-name" name="name" type="text" required autocomplete="name"></div><div><label for="a-phone">Mobile number</label><input id="a-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="a-email">Email <small>(optional)</small></label><input id="a-email" name="email" type="email" autocomplete="email"></div><div><label for="a-district">District</label><select id="a-district" name="district" required class="mh-district"><option value="">Choose</option></select></div></div><div class="row"><div><label for="a-dob">Date of birth</label><input id="a-dob" name="dob" type="date" required></div><div><label for="a-cat">Category</label><select id="a-cat" name="category" required><option value="">Choose</option><option>Men</option><option>Women</option></select></div></div><div class="row"><div><label for="a-imp">Type of impairment</label><select id="a-imp" name="impairment" required><option value="">Choose</option><option>Amputation / limb deficiency</option><option>Leg length difference</option><option>Impaired muscle power (e.g. polio)</option><option>Restricted joint movement</option><option>Other physical impairment</option><option>Not sure</option></select></div><div><label for="a-class">Classification status</label><select id="a-class" name="classification" required><option value="">Choose</option><option>Not yet classified</option><option>Classified MD (mildly disabled)</option><option>Classified D (disabled)</option></select></div></div><div class="row"><div><label for="a-cert">Disability certificate or UDID card</label><select id="a-cert" name="certificate" required><option value="">Choose</option><option>Yes, I have one</option><option>Applied for it</option><option>No</option></select></div><div><label for="a-exp">Playing experience</label><select id="a-exp" name="experience" required><option value="">Choose</option><option>New to the sport</option><option>Played locally</option><option>District level</option><option>State level</option><option>National level</option><option>International level</option></select></div></div><div><label for="a-msg">Anything else we should know? <small>(optional)</small></label><textarea id="a-msg" name="message"></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The association office confirms your registration.</li><li>Your district secretary invites you to the next session or trial.</li><li>You are classified (MD or D) before state selection.</li></ol></aside>
+        </div>
+      </fieldset>
+      <fieldset class="role-fields" data-for="coach" hidden disabled>
+        <legend><h2 class="role-title">Coach details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="c-name">Full name</label><input id="c-name" name="name" type="text" required autocomplete="name"></div><div><label for="c-phone">Mobile number</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email"></div><div><label for="c-district">District</label><select id="c-district" name="district" required class="mh-district"><option value="">Choose</option></select></div></div><div class="row"><div><label for="c-qual">Coaching qualification</label><select id="c-qual" name="qualification" required><option value="">Choose</option><option>NIS certificate / diploma</option><option>B.P.Ed. / M.P.Ed.</option><option>Para Throwball coaching course</option><option>Other sports qualification</option><option>None yet</option></select></div><div><label for="c-yrs">Years of coaching</label><select id="c-yrs" name="years" required><option value="">Choose</option><option>Less than 1</option><option>1–3</option><option>4–10</option><option>More than 10</option></select></div></div><div class="row"><div><label for="c-sport">Sport(s) you coach now <small>(optional)</small></label><input id="c-sport" name="sports" type="text"></div><div><label for="c-para">Coached athletes with disabilities before?</label><select id="c-para" name="para_experience" required><option value="">Choose</option><option>Yes</option><option>No</option></select></div></div><div><label for="c-msg">Where do you coach now? (school, club, academy) <small>(optional)</small></label><textarea id="c-msg" name="message"></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The association office confirms your application.</li><li>You are invited to the next coaching course or state camp.</li><li>Certified coaches can be named for district and state teams.</li></ol></aside>
+        </div>
+      </fieldset>
+      <fieldset class="role-fields" data-for="referee" hidden disabled>
+        <legend><h2 class="role-title">Match official details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="r-name">Full name</label><input id="r-name" name="name" type="text" required autocomplete="name"></div><div><label for="r-phone">Mobile number</label><input id="r-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="r-email">Email</label><input id="r-email" name="email" type="email" required autocomplete="email"></div><div><label for="r-district">District</label><select id="r-district" name="district" required class="mh-district"><option value="">Choose</option></select></div></div><div class="row"><div><label for="r-role">Role you want to train for</label><select id="r-role" name="official_role" required><option value="">Choose</option><option>Referee</option><option>Umpire</option><option>Line umpire</option><option>Scorer / assistant scorer</option><option>Any</option></select></div><div><label for="r-lvl">Current officiating level</label><select id="r-lvl" name="level" required><option value="">Choose</option><option>None yet</option><option>Local</option><option>District</option><option>State</option><option>National</option></select></div></div><div class="row"><div><label for="r-exp">Officiated throwball or volleyball before?</label><select id="r-exp" name="experience" required><option value="">Choose</option><option>Yes, throwball</option><option>Yes, volleyball</option><option>Yes, other sports</option><option>No</option></select></div><div><label for="r-job">Occupation <small>(optional)</small></label><input id="r-job" name="occupation" type="text"></div></div><div><label for="r-msg">Anything else we should know? <small>(optional)</small></label><textarea id="r-msg" name="message"></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The association office confirms your application.</li><li>You are invited to the next officials' workshop.</li><li>After passing, you are listed for district and state matches.</li></ol></aside>
+        </div>
+      </fieldset>
+      <fieldset class="role-fields" data-for="district" hidden disabled>
+        <legend><h2 class="role-title">District unit details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="d-name">Your name (proposer)</label><input id="d-name" name="name" type="text" required autocomplete="name"></div><div><label for="d-phone">Mobile number</label><input id="d-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="d-email">Email</label><input id="d-email" name="email" type="email" required autocomplete="email"></div><div><label for="d-district">District to affiliate</label><select id="d-district" name="district" required class="mh-district"><option value="">Choose</option></select></div></div><div class="row"><div><label for="d-org">Name of the proposed unit / club</label><input id="d-org" name="unit_name" type="text" required></div><div><label for="d-pos">Your position in it</label><select id="d-pos" name="position" required><option value="">Choose</option><option>President</option><option>Secretary</option><option>Treasurer</option><option>Founding member</option><option>Other</option></select></div></div><div class="row"><div><label for="d-reg">Is it a registered body?</label><select id="d-reg" name="registered" required><option value="">Choose</option><option>Yes, registered</option><option>Registration in progress</option><option>Not yet</option></select></div><div><label for="d-regno">Registration number <small>(if registered)</small></label><input id="d-regno" name="registration_no" type="text"></div></div><div class="row"><div><label for="d-players">Players ready to join</label><select id="d-players" name="players" required><option value="">Choose</option><option>Fewer than 7</option><option>7–14</option><option>15–30</option><option>More than 30</option></select></div><div><label for="d-ob">Founding office bearers named</label><select id="d-ob" name="office_bearers" required><option value="">Choose</option><option>3 or more</option><option>Fewer than 3</option></select></div></div><div><label for="d-msg">Office address and training venue</label><textarea id="d-msg" name="message" required></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The executive committee reviews the application at its next meeting.</li><li>You send the affiliation form, office-bearer list and fee.</li><li>Once approved, your unit is listed on the District Units page.</li></ol></aside>
+        </div>
+      </fieldset>
+      <fieldset class="role-fields" data-for="volunteer" hidden disabled>
+        <legend><h2 class="role-title">Volunteer details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="v-name">Full name</label><input id="v-name" name="name" type="text" required autocomplete="name"></div><div><label for="v-phone">Mobile number</label><input id="v-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="v-email">Email</label><input id="v-email" name="email" type="email" required autocomplete="email"></div><div><label for="v-age">Age group</label><select id="v-age" name="age_group" required><option value="">Choose</option><option>18–25</option><option>26–40</option><option>41–60</option><option>Over 60</option></select></div></div><div class="row"><div><label for="v-city">City / town</label><input id="v-city" name="city" type="text" required autocomplete="address-level2"></div><div><label for="v-state">State / country</label><select id="v-state" name="state" required class="state-list"><option value="">Choose</option></select></div></div><fieldset class="checks"><legend>How would you like to help?</legend><label><input type="checkbox" name="help_with" value="Running events"> Running events</label><label><input type="checkbox" name="help_with" value="Transport and logistics"> Transport and logistics</label><label><input type="checkbox" name="help_with" value="Photography / video / social media"> Photography / video / social media</label><label><input type="checkbox" name="help_with" value="Physiotherapy / medical support"> Physiotherapy / medical support</label><label><input type="checkbox" name="help_with" value="Office and paperwork"> Office and paperwork</label><label><input type="checkbox" name="help_with" value="Fundraising"> Fundraising</label></fieldset><div class="row"><div><label for="v-avail">Availability</label><select id="v-avail" name="availability" required><option value="">Choose</option><option>Weekends</option><option>Weekdays</option><option>Only during events</option><option>Flexible</option></select></div><div><label for="v-lang">Languages you speak <small>(optional)</small></label><input id="v-lang" name="languages" type="text"></div></div><div><label for="v-msg">Anything else we should know? <small>(optional)</small></label><textarea id="v-msg" name="message"></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The association office replies with upcoming events.</li><li>You are matched to an event or task that suits you.</li><li>Volunteers outside Maharashtra can help online or at national events.</li></ol></aside>
+        </div>
+      </fieldset>
+      <fieldset class="role-fields" data-for="sponsor" hidden disabled>
+        <legend><h2 class="role-title">Sponsor or donor details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="s-name">Your name</label><input id="s-name" name="name" type="text" required autocomplete="name"></div><div><label for="s-phone">Mobile number</label><input id="s-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="s-email">Email</label><input id="s-email" name="email" type="email" required autocomplete="email"></div><div><label for="s-org">Company / organisation <small>(leave blank if individual)</small></label><input id="s-org" name="organisation" type="text"></div></div><div class="row"><div><label for="s-des">Your designation <small>(optional)</small></label><input id="s-des" name="designation" type="text"></div><div><label for="s-type">Sponsoring as</label><select id="s-type" name="sponsor_type" required><option value="">Choose</option><option>Individual donor</option><option>Company (CSR)</option><option>Company (marketing / branding)</option><option>Trust / foundation / NGO</option><option>Club or association</option><option>Other</option></select></div></div><div class="row"><div><label for="s-city">City / town</label><input id="s-city" name="city" type="text" required autocomplete="address-level2"></div><div><label for="s-state">State / country</label><select id="s-state" name="state" required class="state-list"><option value="">Choose</option></select></div></div><fieldset class="checks"><legend>What would you like to support?</legend><label><input type="checkbox" name="support" value="Team Maharashtra kit and travel"> Team Maharashtra kit and travel</label><label><input type="checkbox" name="support" value="State championship"> State championship</label><label><input type="checkbox" name="support" value="Equipment (balls, nets, mats)"> Equipment (balls, nets, mats)</label><label><input type="checkbox" name="support" value="District coaching camps"> District coaching camps</label><label><input type="checkbox" name="support" value="Women's Para Throwball"> Women's Para Throwball</label><label><input type="checkbox" name="support" value="Prize money and awards"> Prize money and awards</label><label><input type="checkbox" name="support" value="General donation"> General donation</label></fieldset><div class="row"><div><label for="s-amt">Indicative amount <small>(optional)</small></label><select id="s-amt" name="amount"><option value="">Choose</option><option>Up to ₹25,000</option><option>₹25,000 – ₹1 lakh</option><option>₹1 – 5 lakh</option><option>Above ₹5 lakh</option><option>In kind (equipment / services)</option><option>Prefer to discuss</option></select></div><div><label for="s-time">Preferred contact time <small>(optional)</small></label><select id="s-time" name="contact_time"><option value="">Choose</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div></div><div><label for="s-msg">Message <small>(optional)</small></label><textarea id="s-msg" name="message"></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The association office contacts you to discuss the support.</li><li>You receive a proposal with options and acknowledgement for your support.</li><li>Receipts and acknowledgements are issued in the association's name.</li></ol></aside>
+        </div>
+      </fieldset>
+      <fieldset class="role-fields" data-for="school" hidden disabled>
+        <legend><h2 class="role-title">Institution details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="i-org">Name of institution</label><input id="i-org" name="institution" type="text" required></div><div><label for="i-type">Type of institution</label><select id="i-type" name="institution_type" required><option value="">Choose</option><option>School</option><option>Special school</option><option>College / university</option><option>Rehabilitation centre</option><option>Sports academy / club</option><option>Other</option></select></div></div><div class="row"><div><label for="i-name">Contact person</label><input id="i-name" name="name" type="text" required autocomplete="name"></div><div><label for="i-phone">Mobile number</label><input id="i-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="i-email">Email</label><input id="i-email" name="email" type="email" required autocomplete="email"></div><div><label for="i-district">District</label><select id="i-district" name="district" required class="mh-district"><option value="">Choose</option></select></div></div><div class="row"><div><label for="i-des">Contact person's designation</label><input id="i-des" name="designation" type="text" required></div><div><label for="i-num">Students or members with disabilities <small>(approx.)</small></label><select id="i-num" name="students" required><option value="">Choose</option><option>Fewer than 10</option><option>10–30</option><option>31–100</option><option>More than 100</option><option>Not sure</option></select></div></div><div class="row"><div><label for="i-court">Indoor hall or open court available?</label><select id="i-court" name="court" required><option value="">Choose</option><option>Indoor hall</option><option>Open court</option><option>Both</option><option>Neither</option></select></div><div><label for="i-when">Preferred start</label><select id="i-when" name="start" required><option value="">Choose</option><option>This month</option><option>Within 3 months</option><option>Next academic year</option></select></div></div><div><label for="i-msg">Anything else we should know? <small>(optional)</small></label><textarea id="i-msg" name="message"></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The association office contacts the institution.</li><li>A coach visits for a demonstration and introductory session.</li><li>Interested students are registered as athletes.</li></ol></aside>
+        </div>
+      </fieldset>
+      <fieldset class="role-fields" data-for="other" hidden disabled>
+        <legend><h2 class="role-title">Your details</h2></legend>
+        <div class="split role-split">
+          <div class="form"><div class="row"><div><label for="o-name">Full name</label><input id="o-name" name="name" type="text" required autocomplete="name"></div><div><label for="o-phone">Mobile number</label><input id="o-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div><div class="row"><div><label for="o-email">Email</label><input id="o-email" name="email" type="email" required autocomplete="email"></div><div><label for="o-sub">Subject</label><input id="o-sub" name="subject" type="text" required></div></div><div class="row"><div><label for="o-city">City / town</label><input id="o-city" name="city" type="text" required autocomplete="address-level2"></div><div><label for="o-state">State / country</label><select id="o-state" name="state" required class="state-list"><option value="">Choose</option></select></div></div><div><label for="o-msg">Your message</label><textarea id="o-msg" name="message" required></textarea></div></div>
+          <aside class="callout"><p><strong>What happens next</strong></p><ol><li>The association office replies within a few working days.</li></ol></aside>
+        </div>
+      </fieldset>
+      <div class="form-end">
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that the Para Throwball Association of Maharashtra may contact me about this registration. My details won't be shared with anyone else.</label>
+        <div><button class="btn btn-primary" type="submit">Submit registration</button></div>
+        <p class="form-status" role="status" tabindex="-1"></p>
+      </div>
+    </form>
+  </div>
+</section>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var D = window.PTAM || {};
+    document.querySelectorAll("select.mh-district").forEach(function (sel) {
+      (D.divisions || []).forEach(function (v) {
+        var g = document.createElement("optgroup"); g.label = v.name + " division";
+        v.districts.forEach(function (d) { var o = document.createElement("option"); o.textContent = d; g.appendChild(o); });
+        sel.appendChild(g);
+      });
+    });
+    var STATES = ["Maharashtra", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry", "Outside India"];
+    document.querySelectorAll("select.state-list").forEach(function (sel) {
+      STATES.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; sel.appendChild(o); });
+    });
+    function show() {
+      var r = document.querySelector('input[name="role"]:checked');
+      var key = r ? r.id.replace("role-", "") : "athlete";
+      document.querySelectorAll(".role-fields").forEach(function (f) {
+        var on = f.getAttribute("data-for") === key; f.hidden = !on; f.disabled = !on;
+      });
+    }
+    document.querySelectorAll('input[name="role"]').forEach(function (r) { r.addEventListener("change", show); });
+    show();
+  });
+</script>
+</main>
+<div id="site-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

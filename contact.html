@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Para Throwball Association of Maharashtra</title>
+<meta name="description" content="Contact the Para Throwball Association of Maharashtra office by email, phone, WhatsApp or the enquiry form.">
+<meta name="theme-color" content="#17307F">
+<meta property="og:title" content="Contact — Para Throwball Association of Maharashtra">
+<meta property="og:description" content="Contact the Para Throwball Association of Maharashtra office by email, phone, WhatsApp or the enquiry form.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/mukta-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<div id="site-top"></div>
+<main id="main" tabindex="-1">
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Contact</p>
+    <h1 data-mr="संपर्क">Contact us</h1>
+    <p>Questions about playing, events, affiliation or the media. We reply within a few working days.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <form class="form" data-form="Enquiry" novalidate>
+      <h2 style="font-size:var(--step-3)">Send a message</h2>
+      <div class="row">
+        <div><label for="cname">Your name</label><input id="cname" name="name" autocomplete="name" required></div>
+        <div><label for="cemail">Email</label><input id="cemail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row">
+        <div><label for="cphone">Phone <small>(optional)</small></label><input id="cphone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="general">General question</option>
+            <option value="playing">Playing &amp; trials</option>
+            <option value="events">Events &amp; hosting</option>
+            <option value="affiliation">District affiliation</option>
+            <option value="media">Media</option>
+            <option value="sponsor">Sponsorship</option>
+          </select>
+        </div>
+      </div>
+      <div><label for="cmsg">Message</label><textarea id="cmsg" name="message" required></textarea></div>
+      <div><button class="btn btn-primary" type="submit">Send message</button></div>
+      <p class="form-status" role="status" tabindex="-1"></p>
+    </form>
+    <div data-render="contact"></div>
+  </div>
+</section>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URLSearchParams(location.search).get("topic");
+    if (t) { var s = document.getElementById("topic"); if (s.querySelector('option[value="' + t + '"]')) s.value = t; }
+  });
+</script>
+</main>
+<div id="site-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
