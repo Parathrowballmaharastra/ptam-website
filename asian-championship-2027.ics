@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Para Throwball Association of Maharashtra//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:asian-para-throwball-2027@parathrowballassociationofmaharastra.com
+DTSTAMP:20261229T000000Z
+DTSTART:20270317T043000Z
+DTEND:20270317T133000Z
+SUMMARY:3rd Asian Para Throwball Championship 2027
+LOCATION:Singhania University\, Jaipur\, Rajasthan\, India - 333515
+DESCRIPTION:Hosted by Singhania University under the World Para Throwball Federation and the Asian Para Throwball Federation. Starts 17 March 2027\, 10:00 AM IST. https://www.parathrowballassociationofmaharastra.com/events.html
+URL:https://www.parathrowballassociationofmaharastra.com/events.html
+END:VEVENT
+END:VCALENDAR

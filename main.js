@@ -79,11 +79,11 @@
         '<picture><source srcset="emblem.webp" type="image/webp"><img src="emblem.png" alt="" width="90" height="90"></picture>' +
         '<div class="brand-text"><span class="brand-mr" lang="mr">पॅरा थ्रोबॉल असोसिएशन ऑफ महाराष्ट्र</span>' +
         '<strong class="brand-en">Para Throwball Association of Maharashtra</strong>' +
-        '<span class="brand-sub">' + tr("State governing body for Para Throwball · Regd. No. " + (ORG.regNo || "") + " · Affiliated to the Para Throwball Federation of India", "महाराष्ट्रातील पॅरा थ्रोबॉलची राज्यस्तरीय संघटना · नोंदणी क्र. " + (ORG.regNo || "") + " · पॅरा थ्रोबॉल फेडरेशन ऑफ इंडियाशी संलग्न") + "</span></div></a>" +
+        '<span class="brand-sub">' + tr("State governing body for Para Throwball · Regd. No. " + (ORG.regNo || "") + " · Affiliated to The Para Throwball Federation of India", "महाराष्ट्रातील पॅरा थ्रोबॉलची राज्यस्तरीय संघटना · नोंदणी क्र. " + (ORG.regNo || "") + " · पॅरा थ्रोबॉल फेडरेशन ऑफ इंडियाशी संलग्न") + "</span></div></a>" +
       '<div class="head-right">' +
       '<div class="head-contact"><span>' + tr("Email", "ईमेल") + '</span><a href="mailto:' + esc(ORG.email) + '">' + esc(ORG.email) + "</a>" +
         '<span>' + tr("Phone", "दूरध्वनी") + '</span><a href="tel:' + esc((ORG.phone || "").replace(/\s/g, "")) + '">' + esc(ORG.phone) + "</a></div>" +
-      (ORG.headerPortrait && ORG.headerPortrait.src ? '<figure class="head-portrait"><img src="' + esc(ORG.headerPortrait.src) + '" alt="' + esc(ORG.headerPortrait.en) + '" width="84" height="100" onerror="this.closest(\'figure\').remove()"><figcaption>' + tr(ORG.headerPortrait.en, ORG.headerPortrait.mr) + "</figcaption></figure>" : "") +
+      (ORG.headerPortrait && ORG.headerPortrait.src ? '<figure class="head-portrait"><img src="' + esc(ORG.headerPortrait.src) + '" alt="' + esc(ORG.headerPortrait.en) + '" width="84" height="100"><figcaption>' + tr(ORG.headerPortrait.en, ORG.headerPortrait.mr) + "</figcaption></figure>" : "") +
       "</div>" +
     "</div></header>" +
     '<nav class="mainnav" aria-label="Main"><div class="wrap">' +
@@ -223,24 +223,45 @@
         (e.note ? "<p>" + esc(e.note) + "</p>" : "") +
         (e.contacts ? '<p class="ev-contacts"><strong>For details:</strong> ' + e.contacts.map(function (c) { return esc(c[0]) + " (" + esc(c[1]) + '), <a href="tel:+91' + esc(c[2]) + '">' + esc(c[2]) + "</a>"; }).join("; ") + "</p>" : "") + "</div>" +
         '<div class="cta">' + (e.poster ? '<button type="button" class="btn btn-outline" data-zoom="' + esc(e.poster) + '" data-caption="' + esc(e.title) + ' poster">View poster</button>' : "") +
-        (e.status === "upcoming" ? '<a class="btn btn-dark" href="' + esc(e.cta || "join.html?role=athlete") + '">' + esc(e.ctaText || "Register interest") + "</a>" : (e.link ? '<a class="btn btn-ghost" href="' + esc(e.link) + '">Report</a>' : "")) + "</div></li>";
+        (e.status === "upcoming" ? '<a class="btn btn-dark" href="' + esc(e.cta || "join.html?role=athlete") + '">' + esc(e.ctaText || "Register interest") + "</a>" : (e.link ? '<a class="btn btn-ghost" href="' + esc(e.link) + '">' + esc(e.linkText || "Report") + "</a>" : "")) + "</div></li>";
     }).join("") + "</ul>";
   };
 
   R.eventFilters = function (el) {
-    var target = document.querySelector(el.getAttribute("data-target"));
+    var targets = document.querySelectorAll(el.getAttribute("data-target")), status = document.querySelector(".filter-status");
+    var NAMES = { all: "", International: "international", National: "national", State: "state", Camp: "camp" };
+    function count(lv) { var n = 0; targets.forEach(function (t) { t.querySelectorAll(".event").forEach(function (r) { if (lv === "all" || r.getAttribute("data-level") === lv) n++; }); }); return n; }
+    setTimeout(function () {
+    el.querySelectorAll("button").forEach(function (b) { var c = document.createElement("span"); c.className = "f-count"; c.textContent = count(b.getAttribute("data-level")); b.appendChild(document.createTextNode(" ")); b.appendChild(c); });
+    function apply(lv) {
+      var total = 0;
+      targets.forEach(function (t) {
+        var shown = 0;
+        t.querySelectorAll(".event").forEach(function (row) { var on = lv === "all" || row.getAttribute("data-level") === lv; row.hidden = !on; if (on) shown++; });
+        total += shown;
+        var msg = t.querySelector(".filter-empty");
+        if (!msg) { msg = document.createElement("p"); msg.className = "filter-empty"; t.appendChild(msg); }
+        msg.hidden = shown > 0;
+        msg.textContent = shown ? "" : (t.id === "upcoming" ? "No upcoming " + NAMES[lv] + " events right now. See recent events below." : "No recent " + NAMES[lv] + " events.");
+      });
+      if (status) status.textContent = lv === "all" ? "" : "Showing " + total + " " + NAMES[lv] + " event" + (total === 1 ? "" : "s") + ".";
+    }
     el.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
       el.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      var lv = b.getAttribute("data-level");
-      target.querySelectorAll(".event").forEach(function (row) { row.hidden = lv !== "all" && row.getAttribute("data-level") !== lv; });
+      apply(b.getAttribute("data-level"));
     });
+    var want = new URLSearchParams(location.search).get("level");
+    if (want) { var wb = el.querySelector('[data-level="' + want.replace(/[^A-Za-z]/g, "") + '"]'); if (wb) wb.click(); }
+    }, 0);
   };
 
   R.results = function (el) {
     var rows = D.results || [];
-    el.innerHTML = '<div class="table-wrap"><table><caption class="visually-hidden">Medal results</caption><thead><tr><th scope="col">Event</th><th scope="col">Category</th><th scope="col">Gold</th><th scope="col">Silver</th><th scope="col">Bronze</th></tr></thead><tbody>' +
-      rows.map(function (r) { return "<tr><td>" + esc(r.event) + tag(r) + "</td><td>" + esc(r.category) + "</td><td>" + esc(r.gold) + "</td><td>" + esc(r.silver) + "</td><td>" + esc(r.bronze) + "</td></tr>"; }).join("") +
+    el.innerHTML = '<div class="table-wrap" tabindex="0" role="region" aria-label="Medal results table"><table><caption class="visually-hidden">Medal results</caption><thead><tr><th scope="col">Event</th><th scope="col">Category</th><th scope="col">Gold</th><th scope="col">Silver</th><th scope="col">Bronze</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        function cell(v) { v = esc(v); return r.highlight ? v.replace(esc(r.highlight), "<strong>" + esc(r.highlight) + "</strong>") : v; }
+        return "<tr><td>" + esc(r.event) + tag(r) + "</td><td>" + esc(r.category) + "</td><td>" + cell(r.gold) + "</td><td>" + cell(r.silver) + "</td><td>" + cell(r.bronze) + "</td></tr>"; }).join("") +
       "</tbody></table></div>";
   };
 
@@ -312,9 +333,14 @@
       el.innerHTML = '<div class="empty"><h3>Photos from our first state event will appear here</h3><p>Have pictures from a district match or camp? Send them to <a href="mailto:' + esc(ORG.email) + '">' + esc(ORG.email) + "</a> with the event name and the photographer's name.</p></div>";
       return;
     }
-    el.innerHTML = '<div class="gallery">' + items.map(function (g, i) {
-      return '<figure><button type="button" data-i="' + i + '" aria-label="Open photo: ' + esc(g.caption) + '"><img src="' + esc(g.src) + '" alt="' + esc(g.caption) + '" loading="lazy"></button><figcaption>' + esc(g.caption) + "</figcaption></figure>";
-    }).join("") + "</div>" +
+    var albums = [], byAlbum = {};
+    items.forEach(function (g, i) { var a = g.album || "Photos"; if (!byAlbum[a]) { byAlbum[a] = []; albums.push(a); } byAlbum[a].push(i); });
+    el.innerHTML = albums.map(function (a) {
+      return '<section class="album"><h2 class="album-title">' + esc(a) + ' <span>' + byAlbum[a].length + ' photos</span></h2><div class="gallery">' + byAlbum[a].map(function (i) {
+        var g = items[i];
+        return '<figure><button type="button" data-i="' + i + '" aria-label="Open photo: ' + esc(g.caption) + '"><img src="' + esc(g.thumb || g.src) + '" alt="' + esc(g.caption) + '" loading="lazy"></button><figcaption>' + esc(g.caption) + "</figcaption></figure>";
+      }).join("") + "</div></section>";
+    }).join("") +
       '<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button type="button">Close</button><div><img alt=""><p></p></div></div>';
     var lb = el.querySelector(".lightbox"), img = lb.querySelector("img"), cap = lb.querySelector("p"), close = lb.querySelector("button"), last;
     el.addEventListener("click", function (ev) {
@@ -372,7 +398,7 @@
     el.innerHTML = recog + '<ol class="chain">' + list.map(function (a) {
       var badge = a.logo ? '<img src="' + esc(a.logo) + '" alt="' + esc(a.name) + ' logo" loading="lazy">' : '<span class="mono" aria-hidden="true">' + esc(a.short) + "</span>";
       var name = a.url && !a.self ? '<a href="' + esc(a.url) + '" rel="noopener" target="_blank">' + esc(a.name) + "</a>" : esc(a.name);
-      return '<li class="tier' + (a.self ? " self" : "") + '"><div class="badge">' + badge + '</div><p class="lvl">' + esc(a.level) + "</p><h3>" + name + "</h3><p>" + esc(a.role) + "</p></li>";
+      return '<li class="tier' + (a.self ? " self" : "") + (a.wide ? " wide" : "") + '"><div class="badge">' + badge + '</div><p class="lvl">' + esc(a.level) + "</p><h3>" + name + "</h3><p>" + esc(a.role) + "</p></li>";
     }).join("") + "</ol>" +
       '<div class="aff-meta"><p><strong>' + esc(ORG.affiliation) + ".</strong> " + esc(ORG.affiliationNo || "") + "</p>" +
       (ORG.affiliationCertificate ? '<button type="button" class="btn btn-primary" data-zoom="' + esc(ORG.affiliationCertificate) + '" data-caption="PTFI affiliation certificate, Ref. No. PTFI/SEL-NOT/2026/09">View affiliation certificate</button>' : '<span class="placeholder-tag">Certificate to be uploaded</span>') + "</div>";
@@ -395,6 +421,38 @@
     var n = dated[0] ? Math.round((parse(e.start) - today) / 864e5) : null;
     el.innerHTML = '<span class="n">' + (n === null ? "TBA" : n === 0 ? "Today" : n + "<small>" + (n === 1 ? "day to go" : "days to go") + "</small>") + "</span>" +
       "<strong>Next: " + esc(e.title) + "</strong><span>" + esc(range(e)) + " · " + esc(e.city || e.venue) + "</span>";
+  };
+
+  /* ---- Home page: countdown to the next featured event ---- */
+  R.countdown = function (el) {
+    var now = Date.now();
+    var list = (D.events || []).filter(function (e) { return e.featured && e.status === "upcoming" && e.startsAt && Date.parse(e.startsAt) > now; })
+      .sort(function (a, b) { return Date.parse(a.startsAt) - Date.parse(b.startsAt); });
+    var e = list[0];
+    if (!e) { el.closest("section").hidden = true; return; }
+    var t0 = Date.parse(e.startsAt);
+    var g = new Date(t0).toISOString().replace(/[-:]|\.\d{3}/g, ""), g2 = new Date(t0 + 9 * 36e5).toISOString().replace(/[-:]|\.\d{3}/g, "");
+    var gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.title) + "&dates=" + g + "/" + g2 +
+      "&location=" + encodeURIComponent(e.venue + ", " + e.city) + "&details=" + encodeURIComponent(e.note || "");
+    function unit(cls, en, mr) { return '<div class="cd-unit ' + cls + '"><b>00</b><span>' + tr(en, mr) + "</span></div>"; }
+    el.innerHTML = '<div class="cd-info"><p class="cd-tag">' + tr("Coming up next", "पुढील स्पर्धा") + ' · <span class="level ' + esc(e.level) + '">' + esc(e.level) + "</span></p>" +
+      "<h2>" + esc(e.title) + "</h2>" + (e.organiserLogo ? '<p class="cd-org"><img src="' + esc(e.organiserLogo) + '" alt="" width="400" height="400" loading="lazy"><span class="cd-org-txt"><small>' + tr("Under the aegis of the", "यांच्या अधिपत्याखाली") + "</small><strong>" + esc(e.organiser || "") + "</strong></span></p>" : "") + '<ul class="cd-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>' + esc(e.venue) + ", " + esc(e.city) + "</li>" +
+      '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.5 2.1-.8 1.3L11 13V7h2v5.4z"/></svg><span><strong>Starts:</strong> ' + esc(e.when ? e.when.replace(/^Starts /, "") : range(e)) + "</span></li></ul></div>" +
+      '<div class="cd-box"><p class="cd-label">' + tr("Championship begins in", "स्पर्धा सुरू होण्यास") + '</p><div class="cd-clock" role="timer" aria-live="off">' +
+      unit("d", "Days", "दिवस") + '<i aria-hidden="true">:</i>' + unit("h", "Hours", "तास") + '<i aria-hidden="true">:</i>' + unit("m", "Minutes", "मिनिटे") + '<i aria-hidden="true">:</i>' + unit("s", "Seconds", "सेकंद") + "</div>" +
+      '<p class="visually-hidden cd-sr"></p><div class="cd-actions">' +
+      (e.ics ? '<a class="btn cd-cal" href="' + esc(e.ics) + '" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v11H5V9zm6 2v3H8v2h3v3h2v-3h3v-2h-3v-3h-2z"/></svg>' + tr("Add to calendar", "दिनदर्शिकेत जोडा") + "</a>" : "") +
+      '<a class="cd-gcal" href="' + esc(gcal) + '" rel="noopener" target="_blank">' + tr("Add to Google Calendar", "Google Calendar मध्ये जोडा") + "</a></div></div>";
+    var B = { d: el.querySelector(".d b"), h: el.querySelector(".h b"), m: el.querySelector(".m b"), s: el.querySelector(".s b") }, sr = el.querySelector(".cd-sr");
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    function upd() {
+      var left = Math.max(0, t0 - Date.now()), sec = Math.floor(left / 1000);
+      var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+      B.d.textContent = d; B.h.textContent = p2(h); B.m.textContent = p2(m); B.s.textContent = p2(s);
+      sr.textContent = d + " days, " + h + " hours and " + m + " minutes to go.";
+      if (!left) clearInterval(iv);
+    }
+    var iv = setInterval(upd, 1000); upd();
   };
 
   /* ---- Interactive rally demo ---- */
@@ -563,6 +621,80 @@
     }).join("");
   };
 
+  R.stateHonours = function (el) {
+    el.innerHTML = (D.stateHonours || []).map(function (h) {
+      function medal(kind, team) { return kind ? '<div class="medal ' + esc(kind.toLowerCase()) + '"><span class="disc" aria-hidden="true">' + esc(kind[0]) + "</span><div><b>" + esc(kind) + "</b><span>" + team + "</span></div></div>" : ""; }
+      return '<div class="honour"><div class="medals">' + medal(h.women, "Maharashtra women") + medal(h.men, "Maharashtra men") + "</div>" +
+        '<div class="honour-txt"><h3>' + esc(h.event) + "</h3><p>" + esc(h.place) + " · " + esc(h.when) + "</p>" + (h.note ? "<p>" + esc(h.note) + "</p>" : "") + "</div></div>";
+    }).join("");
+  };
+
+  /* ---- Championship podiums with team officials ---- */
+  R.podiums = function (el) {
+    var PL = { 1: ["Gold", "Winners", "gold"], 2: ["Silver", "Runners-up", "silver"], 3: ["Bronze", "Third place", "bronze"] };
+    el.innerHTML = (D.podiums || []).map(function (p) {
+      return '<article class="podium-event" id="' + esc(p.id) + '"><header><h2>' + esc(p.event) + "</h2><p>" + esc(p.when) + " · " + esc(p.place) + "</p></header>" +
+        '<div class="podium-cats">' + p.categories.map(function (c) {
+          return '<section class="podium-cat"><h3>' + esc(c.name) + '</h3><ol class="podium-list">' + c.teams.map(function (t) {
+            var k = PL[t.place] || PL[3], who = [["Captain", t.captain], ["Vice-captain", t.vice], ["Coach", t.coach], ["Team manager", t.manager]].filter(function (x) { return x[1]; });
+            return '<li class="pt ' + k[2] + (t.ours ? " ours" : "") + '"><span class="disc" aria-hidden="true">' + t.place + '</span><div class="pt-body"><p class="pt-place">' + k[0] + " · " + k[1] + "</p><h4>" + esc(t.team) + (t.ours ? ' <span class="ours-tag">Maharashtra</span>' : "") + "</h4>" +
+              (who.length ? "<dl>" + who.map(function (w) { return "<div><dt>" + w[0] + "</dt><dd>" + esc(w[1]) + "</dd></div>"; }).join("") + "</dl>" : "") + "</div></li>";
+          }).join("") + "</ol></section>";
+        }).join("") + "</div>" + (p.maharashtraNote ? '<p class="podium-note">' + esc(p.maharashtraNote) + "</p>" : "") + "</article>";
+    }).join("");
+  };
+
+  /* ---- Home page slideshow ---- */
+  R.heroSlides = function (el) {
+    var list = D.heroSlides || []; if (list.length < 2) return;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cur = 0, timer = null, paused = false, hover = false, MS = 5500;
+    el.style.setProperty("--hs-ms", MS + "ms");
+    el.innerHTML = '<div class="hs-frame">' + list.map(function (s, i) {
+      var lazy = i ? ' loading="lazy"' : "";
+      return '<figure class="hs-slide' + (i === 0 ? " on" : "") + '"' + (i ? ' aria-hidden="true"' : "") + '><img class="hs-bg" src="' + esc(s.src) + '" alt=""' + lazy + '>' +
+        '<img class="hs-fg" src="' + esc(s.src) + '" alt="' + esc(s.caption) + '" width="1600" height="1067"' + (i ? lazy : ' fetchpriority="high"') + "></figure>";
+    }).join("") + '<p class="hs-badge">' + tr("5th National Championship, Ranchi 2026", "पाचवी राष्ट्रीय स्पर्धा, रांची २०२६") + "</p>" +
+      '<button type="button" class="hs-arrow hs-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>' +
+      '<button type="button" class="hs-arrow hs-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg></button>' +
+      '<div class="hs-overlay"><p class="hs-cap">' + esc(list[0].caption) + '</p><div class="hs-ctrl"><div class="hs-dots">' +
+      list.map(function (s, i) { return '<button type="button" class="hs-dot" aria-label="Show photo ' + (i + 1) + ' of ' + list.length + '"' + (i ? "" : ' aria-current="true"') + "></button>"; }).join("") +
+      '</div><button type="button" class="hs-pause" aria-pressed="false" aria-label="Pause the slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></div></div>' +
+      '<div class="hs-progress" aria-hidden="true"><span></span></div></div>';
+    var slides = el.querySelectorAll(".hs-slide"), dots = el.querySelectorAll(".hs-dot"), cap = el.querySelector(".hs-cap"), pb = el.querySelector(".hs-pause"), bar = el.querySelector(".hs-progress span");
+    function restartBar() { bar.classList.remove("run"); void bar.offsetWidth; if (!paused && !hover) bar.classList.add("run"); }
+    function show(n) {
+      slides[cur].classList.remove("on"); slides[cur].setAttribute("aria-hidden", "true"); dots[cur].removeAttribute("aria-current");
+      cur = (n + list.length) % list.length;
+      slides[cur].querySelectorAll("img").forEach(function (m) { m.loading = "eager"; });
+      slides[cur].classList.add("on"); slides[cur].removeAttribute("aria-hidden"); dots[cur].setAttribute("aria-current", "true");
+      cap.classList.remove("in"); void cap.offsetWidth; cap.textContent = list[cur].caption; cap.classList.add("in");
+      slides[(cur + 1) % list.length].querySelectorAll("img").forEach(function (m) { m.loading = "eager"; });
+      restartBar();
+    }
+    function tick() {
+      clearInterval(timer); el.classList.toggle("is-paused", paused || hover);
+      if (!paused && !hover && !document.hidden) { timer = setInterval(function () { show(cur + 1); }, MS); restartBar(); } else bar.classList.remove("run");
+    }
+    el.querySelector(".hs-prev").addEventListener("click", function () { show(cur - 1); tick(); });
+    el.querySelector(".hs-next").addEventListener("click", function () { show(cur + 1); tick(); });
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { show(i); tick(); }); });
+    pb.addEventListener("click", function () {
+      paused = !paused; pb.setAttribute("aria-pressed", paused); el.classList.toggle("user-paused", paused);
+      pb.setAttribute("aria-label", paused ? "Play the slideshow" : "Pause the slideshow"); tick();
+    });
+    el.addEventListener("mouseenter", function () { hover = true; tick(); });
+    el.addEventListener("mouseleave", function () { hover = false; tick(); });
+    el.addEventListener("focusin", function () { hover = true; tick(); });
+    el.addEventListener("focusout", function () { hover = false; tick(); });
+    var x0 = null;
+    el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); tick(); } });
+    document.addEventListener("visibilitychange", tick);
+    if (reduce) el.classList.add("no-fade");
+    tick();
+  };
+
   /* ---- Media ---- */
   R.press = function (el) {
     var list = (D.press || []).slice().sort(function (a, b) { return (parse(b.date) || 0) - (parse(a.date) || 0); });
@@ -570,7 +702,7 @@
     if (!list.length) { el.innerHTML = '<div class="empty"><h3>No clippings yet</h3><p>Newspaper coverage will appear here.</p></div>'; return; }
     el.innerHTML = list.map(function (c) {
       var cap = c.outlet + ", " + fmt(c.date) + ": " + c.title;
-      return '<article class="clip"><button type="button" class="clip-img" data-zoom="' + esc(c.image) + '" data-caption="' + esc(cap) + '" aria-label="Open clipping: ' + esc(cap) + '"><img src="' + esc(c.image) + '" alt="Newspaper clipping from ' + esc(c.outlet) + '" loading="lazy"></button>' +
+      return '<article class="clip"><button type="button" class="clip-img" data-zoom="' + esc(c.full || c.image) + '" data-caption="' + esc(cap) + '" aria-label="Open clipping: ' + esc(cap) + '"><img src="' + esc(c.image) + '" alt="Newspaper clipping from ' + esc(c.outlet) + '" loading="lazy"></button>' +
         '<div class="clip-body"><p class="tag">' + esc(c.outlet) + (c.language ? " · " + esc(c.language) : "") + "</p><h3>" + esc(c.title) + "</h3>" +
         '<p class="clip-meta"><time datetime="' + esc(c.date) + '">' + fmt(c.date) + "</time>" + (c.edition ? " · " + esc(c.edition) : "") + "</p><p>" + esc(c.about) + "</p>" +
         (c.link ? '<p><a href="' + esc(c.link) + '" rel="noopener" target="_blank">Read on ' + esc(c.outlet) + "</a></p>" : "") + "</div></article>";
@@ -620,6 +752,35 @@
       }
     });
   });
+
+
+  /* ---------------- Page-specific behaviour (kept here so pages need no inline scripts) ---------------- */
+  if (page === "join") {
+    document.querySelectorAll("select.mh-district").forEach(function (sel) {
+      (D.divisions || []).forEach(function (v) {
+        var g = document.createElement("optgroup"); g.label = v.name + " division";
+        v.districts.forEach(function (d) { var o = document.createElement("option"); o.textContent = d; g.appendChild(o); });
+        sel.appendChild(g);
+      });
+    });
+    var STATES = ["Maharashtra", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry", "Outside India"];
+    document.querySelectorAll("select.state-list").forEach(function (sel) {
+      STATES.forEach(function (s) { var o = document.createElement("option"); o.textContent = s; sel.appendChild(o); });
+    });
+    var showRole = function () {
+      var r = document.querySelector('input[name="role"]:checked');
+      var key = r ? r.id.replace("role-", "") : "athlete";
+      document.querySelectorAll(".role-fields").forEach(function (f) {
+        var on = f.getAttribute("data-for") === key; f.hidden = !on; f.disabled = !on;
+      });
+    };
+    document.querySelectorAll('input[name="role"]').forEach(function (r) { r.addEventListener("change", showRole); });
+    showRole();
+  }
+  if (page === "contact") {
+    var t = params.get("topic"), ts = document.getElementById("topic");
+    if (t && ts && ts.querySelector('option[value="' + t.replace(/[^a-z-]/g, "") + '"]')) ts.value = t;
+  }
 
   /* Apply saved language last, after everything has rendered */
   if (store.get("ptam-lang") === "mr") applyLang(true);

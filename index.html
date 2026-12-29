@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Para Throwball Association of Maharashtra — Official Website</title>
-<meta name="description" content="Official website of the Para Throwball Association of Maharashtra, the state body for Para Throwball, affiliated to the Para Throwball Federation of India. Notices, events, results, registration and documents.">
+<meta name="description" content="Official website of the Para Throwball Association of Maharashtra, the state body for Para Throwball, affiliated to The Para Throwball Federation of India. Notices, events, results, registration and documents.">
 <meta name="theme-color" content="#17307F">
 <meta property="og:title" content="Para Throwball Association of Maharashtra — Official Website">
-<meta property="og:description" content="Official website of the Para Throwball Association of Maharashtra, the state body for Para Throwball, affiliated to the Para Throwball Federation of India. Notices, events, results, registration and documents.">
+<meta property="og:description" content="Official website of the Para Throwball Association of Maharashtra, the state body for Para Throwball, affiliated to The Para Throwball Federation of India. Notices, events, results, registration and documents.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og-image.png">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -32,13 +34,14 @@
         <a class="btn btn-ghost" href="events.html" data-mr="स्पर्धा दिनदर्शिका">Event calendar</a>
       </div>
     </div>
-    <div class="banner-art">
-      <picture>
-        <source srcset="hero-player.webp" type="image/webp">
-        <img src="hero-player.png" alt="Para Throwball player in Maharashtra colours, seated and about to throw" width="1300" height="697" fetchpriority="high">
-      </picture>
+    <div class="banner-art hero-slides" data-render="heroSlides" role="region" aria-roledescription="slideshow" aria-label="Photos from the 5th National Para Throwball Championship, Ranchi 2026">
+      <div class="hs-frame"><figure class="hs-slide on"><img class="hs-bg" src="nat26-slide-1.webp" alt=""><img class="hs-fg" src="nat26-slide-1.webp" alt="Maharashtra women receive the 3rd-place trophy, 5th National Championship, Ranchi" width="1600" height="1067" fetchpriority="high"></figure></div>
     </div>
   </div>
+</section>
+
+<section class="next-event" id="next-event" aria-label="Coming up next">
+  <div class="wrap"><div class="countdown" data-render="countdown"></div></div>
 </section>
 
 <section class="section" aria-label="About, notices and important links">
@@ -68,7 +71,7 @@
           <li><a href="sport.html#team">Classification of athletes</a></li>
           <li><a href="downloads.html">Forms &amp; documents</a></li>
           <li><a href="https://www.paralympicindia.org.in/" rel="noopener" target="_blank">Paralympic Committee of India</a></li>
-          <li><a href="https://theparathrowballfederationofindia.com/" rel="noopener" target="_blank">Para Throwball Federation of India</a></li>
+          <li><a href="https://theparathrowballfederationofindia.com/" rel="noopener" target="_blank">The Para Throwball Federation of India</a></li>
           <li><a href="https://www.worldparathrowball.com/" rel="noopener" target="_blank">World Para Throwball Federation</a></li>
         </ul>
       </div>
@@ -81,9 +84,16 @@
     <div class="achievement">
       <div>
         <h2 id="ach" data-mr="उपलब्धी">Achievement</h2>
+        <p class="ach-title" data-mr="पाचव्या राष्ट्रीय पॅरा थ्रोबॉल चॅम्पियनशिपमध्ये महाराष्ट्र महिला संघाला कांस्यपदक">Maharashtra women win bronze at the 5th National Para Throwball Championship</p>
+        <p>Ranchi, Jharkhand, 22–23 December 2026. In their first national championship, Maharashtra's women finished third, sharing bronze with Uttarakhand. Maharashtra's men reached the quarter-finals.</p>
+        <p><a class="more-link" href="events.html#nationals-2026">Full results &amp; team officials</a> &nbsp; <a class="more-link" href="gallery.html">Photo gallery</a></p>
+      </div>
+      <div class="champs-medals" data-render="stateHonours"></div>
+    </div>
+    <div class="achievement second">
+      <div>
         <p class="ach-title">Team India at the 2nd South Asian Para Throwball Championship 2026</p>
         <p>Ratnapura, Sri Lanka, 19–23 November 2026. India's men won gold and India's women won silver.</p>
-        <p><a class="more-link" href="events.html#results">Results &amp; honours</a></p>
       </div>
       <div class="champs-medals" data-render="honours"></div>
     </div>
